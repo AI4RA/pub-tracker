@@ -130,3 +130,11 @@ test('a PI added later is baselined, not announced', () => {
   assert.equal(r2.fresh.length, 0);
   assert.equal(r2.papers.length, 4);
 });
+
+test('an institution added after the first run fills rows that had none', () => {
+  const bare = { ...PI, institution: '' };
+  const r1 = applyRun({}, [{ pi: bare, records: run1, ok: true }], { today: '2026-01-05', notifyAfter: '2000-01-01' });
+  assert.ok(r1.papers.every(p => p.Institution === ''));
+  const r2 = go(keep(r1), run1, '2026-01-12');
+  assert.ok(r2.papers.every(p => p.Institution === 'University of Idaho'));
+});

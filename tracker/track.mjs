@@ -119,8 +119,12 @@ async function worker() {
     done++;
     const statuses = Object.entries(res.results).map(([id, r]) => `${id}:${r.status}`).join(' ');
     const answered = Object.values(res.results).some(r => r.status === 'found' || r.status === 'none');
+    // The PI's ORCID iD: from the list, else from an ORCID search tied to the
+    // institution, else from the OpenAlex author matched by name + institution.
+    const oa = res.results?.openalex;
+    const oaOrcid = oa?.status === 'found' && /institution|ORCID/.test(oa.note || '') ? oa.orcid : '';
     fetched.push({
-      pi: { ...pi, orcid: res.pi?.orcid || pi.orcid },
+      pi: { ...pi, orcid: res.pi?.orcid || pi.orcid || oaOrcid || '' },
       records: res.records,
       ok: answered && !res.error,
       summary: res.error ? `error: ${res.error}` : `${res.records.length} records; ${statuses}`,
