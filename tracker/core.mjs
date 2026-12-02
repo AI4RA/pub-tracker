@@ -205,6 +205,7 @@ export function applyRun(state, fetched, { today, notifyAfter = '' } = {}) {
       row['Found in'] = [...found].join(', ');
       if (!row['Journal / venue'] && rec.venue) row['Journal / venue'] = rec.venue;
       if (!row['PI ORCID'] && pi.orcid) row['PI ORCID'] = pi.orcid;
+      if (!row.Institution && pi.institution) row.Institution = pi.institution;
       const rdoi = normDoi(rec.doi);
       if (rdoi && !normDoi(row.DOI)) { row.DOI = rdoi; row.Link = `https://doi.org/${rdoi}`; }
       else if (rdoi && rdoi !== normDoi(row.DOI)) {
